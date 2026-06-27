@@ -1,0 +1,13 @@
+<div
+  *ngIf="message"
+  class="alert toast-banner position-fixed top-0 start-50 translate-middle-x mt-3 shadow"
+  [ngClass]="{
+    'alert-success': type === 'success',
+    'alert-danger': type === 'error'
+  }"
+  role="alert"
+>
+  {{ message }}
+</div>
+
+<router-outlet></router-outlet>

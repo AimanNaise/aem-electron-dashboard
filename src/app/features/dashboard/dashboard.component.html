@@ -1,0 +1,62 @@
+<app-header title="Dashboard"></app-header>
+
+<div class="dashboard-page">
+  <div class="loading-state" *ngIf="isLoading">
+    <span class="spinner-border spinner-border-sm me-2"></span>
+    Loading...
+  </div>
+
+  <div class="alert alert-danger mx-auto dashboard-alert" *ngIf="loadError">
+    {{ loadError }}
+  </div>
+
+  <div class="container dashboard-content" *ngIf="!isLoading && !loadError">
+    <h2 class="page-heading">Overview</h2>
+
+    <div class="row g-3">
+      <div class="col-12 col-lg-6">
+        <section class="panel-card">
+          <header class="panel-card__header">Card Title</header>
+          <div class="panel-card__body">
+            <div id="donutChart" class="chart-host"></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="col-12 col-lg-6">
+        <section class="panel-card">
+          <header class="panel-card__header">Card Title</header>
+          <div class="panel-card__body">
+            <div id="barChart" class="chart-host"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <h2 class="page-heading user-list-heading">User List</h2>
+
+    <div class="table-responsive">
+      <table class="table table-bordered users-table mb-0">
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">First Name</th>
+            <th scope="col">Last Name</th>
+            <th scope="col">User Name</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let user of overview.tableUsers; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td>{{ user.firstName }}</td>
+            <td>{{ user.lastName }}</td>
+            <td>{{ user.username }}</td>
+          </tr>
+          <tr *ngIf="overview.tableUsers.length === 0">
+            <td colspan="4" class="text-center text-muted py-3">No data available</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

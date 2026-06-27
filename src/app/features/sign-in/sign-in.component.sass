@@ -1,0 +1,50 @@
+$card-header-bg: #e9ecef
+$page-bg: #ececec
+
+.sign-in-page
+  min-height: 100vh
+  display: flex
+  align-items: center
+  justify-content: center
+  background: $page-bg
+  padding: 1.5rem
+
+.sign-in-card
+  width: 450px
+  max-width: 100%
+  background: #fff
+  border: 1px solid #ddd
+  box-shadow: none
+
+.sign-in-card__header
+  background: $card-header-bg
+  text-align: center
+  padding: 0.85rem 1rem
+  border-bottom: 1px solid #ddd
+
+  h1
+    font-size: 1rem
+    font-weight: 600
+    margin: 0
+    color: #333
+
+.sign-in-card__body
+  padding: 2rem 2.5rem 2.5rem
+
+  .form-control
+    border-color: #ccc
+    padding: 0.5rem 0.75rem
+
+    &::placeholder
+      color: #aaa
+
+    &:focus
+      border-color: #86b7fe
+      box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15)
+
+.sign-in-btn
+  font-weight: 600
+  font-size: 0.875rem
+  letter-spacing: 0.03em
+  padding: 0.45rem 1.25rem
+  min-width: 100px
